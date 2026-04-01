@@ -1,0 +1,6 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+echo "🔥 Running build verification..."
+pnpm build || { echo "❌ Build failed - commit rejected"; exit 1; }
+echo "✅ Build passed"
