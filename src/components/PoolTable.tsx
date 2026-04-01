@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { TrendingUp, Shield, Clock, Activity, DollarSign, AlertTriangle } from 'lucide-react';
-import type { ScoredPool, RiskPreference } from '../types/api';
+import type { ScoredPool } from '../types/api';
 
 interface PoolTableProps {
   pools: ScoredPool[];

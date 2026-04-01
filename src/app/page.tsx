@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { HeatMapBackground } from '../components/HeatMapBackground';
 import { PoolTable } from '../components/PoolTable';
 import { TrendingUp, Filter, RefreshCw, Zap } from 'lucide-react';
@@ -15,7 +15,7 @@ export default function Home() {
   const [selectedChain, setSelectedChain] = useState<string>('all');
   const [minTvl, setMinTvl] = useState<number>(100000);
 
-  const fetchPools = async () => {
+  const fetchPools = useCallback(async () => {
     setLoading(true);
     try {
       const params = new URLSearchParams({
@@ -38,11 +38,11 @@ export default function Home() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [riskPreference, selectedChain, minTvl]);
 
   useEffect(() => {
     fetchPools();
-  }, [riskPreference, selectedChain, minTvl]);
+  }, [fetchPools]);
 
   const chains = ['all', 'Ethereum', 'Base', 'Arbitrum', 'Optimism', 'Polygon'];
 
